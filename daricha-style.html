@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Daricha — بازسازی نمایی</title>
+
+  <!-- فونت فارسی (ویژه نمایش بهتر) -->
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --primary: #0a74ff;
+      --muted: #6b7280;
+      --card: #ffffff;
+      --bg: #f7f7fb;
+    }
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Vazirmatn", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:var(--bg);
+      color:#111827;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    /* container */
+    .wrap{max-width:1100px;margin:28px auto;padding:0 16px;}
+
+    /* header */
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:18px;
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .logo{
+      width:56px;height:56px;border-radius:8px;
+      background:linear-gradient(135deg,#0a74ff,#5db2ff);
+      display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:20px;
+      box-shadow:0 4px 12px rgba(10,116,255,0.16);
+    }
+    .site-title{font-weight:700;font-size:18px}
+    .search{
+      flex:1;
+      margin:0 16px;
+    }
+    .search input{
+      width:100%;
+      padding:12px 14px;border-radius:10px;border:1px solid #e6e9ee;background:white;
+      box-shadow:0 1px 3px rgba(0,0,0,0.03);
+      font-size:14px;
+    }
+    .actions{display:flex;gap:8px;align-items:center}
+    .btn{padding:8px 12px;border-radius:8px;border:none;background:var(--primary);color:#fff;cursor:pointer;font-weight:600}
+    .btn-ghost{background:transparent;border:1px solid #e6e9ee;color:var(--muted);padding:8px 10px;border-radius:8px}
+
+    /* categories */
+    .cats{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;margin-bottom:18px}
+    .cat{min-width:120px;background:white;border-radius:10px;padding:12px;box-shadow:0 4px 14px rgba(15,23,42,0.04);text-align:center;font-weight:600}
+
+    /* hero */
+    .hero{
+      display:flex;gap:18px;align-items:center;background:linear-gradient(90deg,#fff 60%, rgba(255,255,255,0.8));
+      padding:18px;border-radius:12px;margin-bottom:18px;
+    }
+    .hero .left{flex:1}
+    .hero h1{margin:0 0 8px;font-size:24px}
+    .hero p{margin:0;color:var(--muted)}
+    .hero .cta{margin-top:12px}
+    .hero .image{width:260px;height:140px;border-radius:10px;background:#eef6ff;display:flex;align-items:center;justify-content:center;color:var(--primary);font-weight:700}
+
+    /* grid */
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+    .card{background:var(--card);border-radius:12px;padding:12px;box-shadow:0 6px 18px rgba(15,23,42,0.04);display:flex;flex-direction:column;gap:10px}
+    .card img{width:100%;height:140px;object-fit:cover;border-radius:8px}
+    .card .title{font-weight:700;font-size:15px}
+    .card .price{color:var(--primary);font-weight:700}
+    .card .meta{color:var(--muted);font-size:13px}
+
+    /* footer */
+    footer{margin-top:26px;padding:12px 0;color:var(--muted);text-align:center;font-size:14px}
+
+    /* responsive tweaks */
+    @media (max-width:720px){
+      .hero{flex-direction:column;align-items:flex-start}
+      .hero .image{width:100%;height:160px}
+      .search{order:3;width:100%}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">DR</div>
+        <div>
+          <div class="site-title">Daricha — بازار افغان</div>
+          <div style="font-size:13px;color:var(--muted)">خرید و فروش، لباس و لوازم</div>
+        </div>
+      </div>
+
+      <div class="search" style="max-width:560px;">
+        <input type="search" placeholder="جستجو: موبایل، پوشاک، خودرو..." aria-label="جستجو">
+      </div>
+
+      <div class="actions">
+        <button class="btn-ghost">ورود</button>
+        <button class="btn">ارسال آگهی</button>
+      </div>
+    </header>
+
+    <!-- categories -->
+    <div class="cats" aria-label="دستهبندیها">
+      <div class="cat">پوشاک</div>
+      <div class="cat">موبایل</div>
+      <div class="cat">لپتاپ</div>
+      <div class="cat">خودرو</div>
+      <div class="cat">خانه</div>
+      <div class="cat">آلات موسیقی</div>
+    </div>
+
+    <!-- hero -->
+    <section class="hero" role="region" aria-label="معرفی">
+      <div class="left">
+        <h1>آگهی بگذار یا راحت بخر — به بازار افغان خوش آمدی</h1>
+        <p>در Daricha آگهیهای محلی را ببین، با فروشنده گفتگو کن و از خرید امن لذت ببر.</p>
+        <div class="cta">
+          <button class="btn">هماکنون جستجو کن</button>
+          <button class="btn-ghost">راهنما</button>
+        </div>
+      </div>
+      <div class="image" aria-hidden="true">
+        تصویر نمونه
+      </div>
+    </section>
+
+    <!-- featured grid -->
+    <h2 style="margin:10px 0 6px">آگهیهای منتخب</h2>
+    <div class="grid" aria-live="polite">
+      <!-- card 1 -->
+      <article class="card">
+        <img src="https://via.placeholder.com/600x400?text=Samsung+Phone" alt="گوشی سامسونگ">
+        <div class="title">گوشی سامسونگ گلکسی — کارکرده</div>
+        <div class="meta">کابل و کیف همراه — کابل شارژ</div>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div class="price">۱۵,۰۰۰ افغ</div>
+          <button class="btn-ghost" style="font-size:13px;padding:6px 8px">جزئیات</button>
+        </div>
+      </article>
+
+      <!-- card 2 -->
+      <article class="card">
+        <img src="https://via.placeholder.com/600x400?text=Motorbike" alt="موترسایکل">
+        <div class="title">موتور سیکلت هوندا 125</div>
+        <div class="meta">سال 2018 — وضعیت خوب</div>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div class="price">۹۸,۰۰۰ افغ</div>
+          <button class="btn-ghost" style="font-size:13px;padding:6px 8px">تماس</button>
+        </div>
+      </article>
+
+      <!-- card 3 -->
+      <article class="card">
+        <img src="https://via.placeholder.com/600x400?text=Laptop" alt="لپتاپ">
+        <div class="title">لپتاپ Lenovo — i5، ۸GB</div>
+        <div class="meta">مناسب کارهای روزمره</div>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div class="price">۳۵۰,۰۰۰ افغ</div>
+          <button class="btn-ghost" style="font-size:13px;padding:6px 8px">مشاهده</button>
+        </div>
+      </article>
+
+      <!-- card 4 -->
+      <article class="card">
+        <img src="https://via.placeholder.com/600x400?text=Clothes" alt="پوشاک">
+        <div class="title">کت و شلوار مردانه نو</div>
+        <div class="meta">اندازه M — رنگ سرمهای</div>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div class="price">۱۲,۵۰۰ افغ</div>
+          <button class="btn-ghost" style="font-size:13px;padding:6px 8px">پیام</button>
+        </div>
+      </article>
+
+    </div>
+
+    <footer>
+      © ۲۰۲۵ Daricha — بازسازی نمایی. طراحی و توسعه برای نمایش محلی.
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,211 @@
+// Database schema types (removed drizzle imports for mobile)
+
+// TypeScript interfaces for mobile app
+export interface User {
+  id: string;
+  name: string;
+  phone: string;
+  email?: string;
+  avatar?: string;
+  bio?: string;
+  role: string;
+}
+
+export interface Listing {
+  id: string;
+  title: string;
+  description: string;
+  price: number;
+  currency: string;
+  category: string;
+  city: string;
+  imageUrl?: string;
+  images?: string[];
+  location?: string;
+  views: number;
+  likes: number;
+  sold: boolean;
+  userId: string;
+  approved: boolean;
+  createdAt: string | Date;
+}
+
+
+export const categories = [
+  { id: "vehicles", nameFA: "وسایط نقلیه", namePS: "موټرونه", nameEN: "Vehicles", icon: "🚗", subcategories: [
+    { id: "cars", nameFA: "خودرو", nameEN: "Cars" },
+    { id: "motorcycles", nameFA: "موتورسیکلت", nameEN: "Motorcycles" }
+  ] },
+  { id: "realestate", nameFA: "املاک", namePS: "ملکیت", nameEN: "Real Estate", icon: "🏠", subcategories: [
+    { id: "houses", nameFA: "خانه", nameEN: "Houses" },
+    { id: "apartments", nameFA: "آپارتمان", nameEN: "Apartments" },
+    { id: "land", nameFA: "زمین", nameEN: "Land" },
+    { id: "commercial", nameFA: "تجاری", nameEN: "Commercial" }
+  ] },
+  { id: "electronics", nameFA: "الکترونیکی", namePS: "بریښنایی", nameEN: "Electronics", icon: "📱", subcategories: [
+    { id: "phones", nameFA: "تلفن همراه", nameEN: "Mobile Phones" },
+    { id: "laptops", nameFA: "لپ تاپ", nameEN: "Laptops" }
+  ] },
+  { id: "jewelry", nameFA: "جواهرات", namePS: "ګاڼې", nameEN: "Jewelry", icon: "💎", subcategories: [
+    { id: "rings", nameFA: "انگشتر", nameEN: "Rings" },
+    { id: "necklaces", nameFA: "گردنبند", nameEN: "Necklaces" }
+  ] },
+  { 
+    id: "mens-clothes", 
+    nameFA: "لباس مردانه", 
+    namePS: "نارینه جامې", 
+    nameEN: "Men's Clothes", 
+    icon: "👔",
+    subcategories: [
+      { id: "shirts", nameFA: "پیراهن", nameEN: "Shirts" },
+      { id: "pants", nameFA: "شلوار", nameEN: "Pants" },
+      { id: "suits", nameFA: "کت و شلوار", nameEN: "Suits" },
+      { id: "shoes", nameFA: "کفش", nameEN: "Shoes" }
+    ]
+  },
+  { 
+    id: "womens-clothes", 
+    nameFA: "لباس زنانه", 
+    namePS: "ښځینه جامې", 
+    nameEN: "Women's Clothes", 
+    icon: "👗",
+    subcategories: [
+      { id: "dresses", nameFA: "لباس", nameEN: "Dresses" },
+      { id: "hijab", nameFA: "حجاب", nameEN: "Hijab" },
+      { id: "shoes-women", nameFA: "کفش زنانه", nameEN: "Women's Shoes" },
+      { id: "accessories", nameFA: "لوازم جانبی", nameEN: "Accessories" }
+    ]
+  },
+  { id: "cosmetics", nameFA: "لوازم آرایشی زنانه", namePS: "د ښځو زینت سامان", nameEN: "Women's Cosmetics", icon: "💄", subcategories: [
+    { id: "makeup", nameFA: "آرایش", nameEN: "Makeup" },
+    { id: "skincare", nameFA: "مراقبت پوست", nameEN: "Skincare" },
+    { id: "perfume", nameFA: "عطر", nameEN: "Perfume" },
+    { id: "hair-care", nameFA: "مراقبت مو", nameEN: "Hair Care" }
+  ] },
+  { id: "kids-clothes", nameFA: "لباس اطفال", namePS: "ماشومانو جامې", nameEN: "Kids' Clothes", icon: "👶", subcategories: [
+    { id: "baby-clothes", nameFA: "لباس نوزاد", nameEN: "Baby Clothes" },
+    { id: "boys-clothes", nameFA: "لباس پسرانه", nameEN: "Boys Clothes" },
+    { id: "girls-clothes", nameFA: "لباس دخترانه", nameEN: "Girls Clothes" },
+    { id: "kids-shoes", nameFA: "کفش بچه گانه", nameEN: "Kids Shoes" }
+  ] },
+  { id: "books", nameFA: "آموزش", namePS: "زده کړه", nameEN: "Education", icon: "📚", subcategories: [
+    { id: "textbooks", nameFA: "کتاب درسی", nameEN: "Textbooks" },
+    { id: "novels", nameFA: "رمان", nameEN: "Novels" },
+    { id: "religious", nameFA: "کتاب مذهبی", nameEN: "Religious Books" },
+    { id: "children-books", nameFA: "کتاب کودکان", nameEN: "Children Books" }
+  ] },
+  { id: "kids", nameFA: "لوازم کودک", namePS: "د ماشوم سامان", nameEN: "Kids' Items", icon: "🧸", subcategories: [
+    { id: "toys", nameFA: "اسباب بازی", nameEN: "Toys" },
+    { id: "baby-care", nameFA: "مراقبت نوزاد", nameEN: "Baby Care" },
+    { id: "strollers", nameFA: "کالسکه", nameEN: "Strollers" },
+    { id: "car-seats", nameFA: "صندلی ماشین", nameEN: "Car Seats" }
+  ] },
+  { 
+    id: "home", 
+    nameFA: "لوازم خانگی", 
+    namePS: "د کور سامان", 
+    nameEN: "Home Items", 
+    icon: "🛋️",
+    subcategories: [
+      { id: "furniture", nameFA: "مبلمان", nameEN: "Furniture" },
+      { id: "kitchen", nameFA: "آشپزخانه", nameEN: "Kitchen" },
+      { id: "decoration", nameFA: "دکوراسیون", nameEN: "Decoration" },
+      { id: "appliances", nameFA: "لوازم برقی", nameEN: "Appliances" }
+    ]
+  },
+  { id: "jobs", nameFA: "استخدام", namePS: "دنده", nameEN: "Jobs", icon: "💼" },
+  { id: "services", nameFA: "خدمات", namePS: "خدمات", nameEN: "Services", icon: "🛠️" },
+  { id: "games", nameFA: "سرگرمی", namePS: "تفریح", nameEN: "Entertainment", icon: "🎮" },
+  { id: "sports", nameFA: "ورزشی", namePS: "ورزش", nameEN: "Sports", icon: "⚽" },
+  { id: "food", nameFA: "مواد خوراکی", namePS: "خوراکي توکي", nameEN: "Food", icon: "🍎" },
+  { id: "dried-fruits", nameFA: "میوه خشک", namePS: "وچ میوه", nameEN: "Dried Fruits", icon: "🥜" },
+] as const;
+
+export const cities = [
+  { 
+    id: "kabul", 
+    nameFA: "کابل", 
+    namePS: "کابل", 
+    nameEN: "Kabul", 
+    icon: "🏛️", 
+    image: "http://31.97.73.248:8443/images/cities/kabul.jpg",
+    districts: [
+      { id: "kabul-center", nameFA: "مرکز کابل", nameEN: "Kabul Center" },
+      { id: "shar-e-naw", nameFA: "شهرنو", nameEN: "Shar-e-Naw" },
+      { id: "wazir-akbar-khan", nameFA: "وزیر اکبر خان", nameEN: "Wazir Akbar Khan" },
+      { id: "karte-char", nameFA: "کارته چهار", nameEN: "Karte Char" }
+    ]
+  },
+  { 
+    id: "herat", 
+    nameFA: "هرات", 
+    namePS: "هرات", 
+    nameEN: "Herat", 
+    icon: "🕌", 
+    image: "http://31.97.73.248:8443/images/cities/herat.jpg",
+    districts: [
+      { id: "herat-center", nameFA: "مرکز هرات", nameEN: "Herat Center" },
+      { id: "injil", nameFA: "انجیل", nameEN: "Injil" },
+      { id: "guzara", nameFA: "گذره", nameEN: "Guzara" }
+    ]
+  },
+  { 
+    id: "balkh", 
+    nameFA: "بلخ", 
+    namePS: "بلخ", 
+    nameEN: "Balkh", 
+    icon: "🏺", 
+    image: "http://31.97.73.248:8443/images/cities/balkh.jpg",
+    districts: [
+      { id: "mazar-sharif", nameFA: "مزار شریف", nameEN: "Mazar-i-Sharif" },
+      { id: "balkh-center", nameFA: "مرکز بلخ", nameEN: "Balkh Center" },
+      { id: "dehdadi", nameFA: "دهدادی", nameEN: "Dehdadi" }
+    ]
+  },
+  { id: "kandahar", nameFA: "قندهار", namePS: "کندهار", nameEN: "Kandahar", icon: "🏜️", image: "http://31.97.73.248:8443/images/cities/kandahar.jpg", districts: [
+    { id: "kandahar-center", nameFA: "مرکز قندهار", nameEN: "Kandahar Center" },
+    { id: "daman", nameFA: "دامن", nameEN: "Daman" },
+    { id: "spin-boldak", nameFA: "سپین بولدک", nameEN: "Spin Boldak" },
+    { id: "arghandab", nameFA: "ارغنداب", nameEN: "Arghandab" }
+  ] },
+  { id: "nangarhar", nameFA: "ننگرهار", namePS: "ننګرهار", nameEN: "Nangarhar", icon: "🏔️", image: "http://31.97.73.248:8443/images/cities/nangarhar.jpg", districts: [
+    { id: "jalalabad", nameFA: "جلال آباد", nameEN: "Jalalabad" },
+    { id: "behsud", nameFA: "بهسود", nameEN: "Behsud" },
+    { id: "surkh-rod", nameFA: "سرخ رود", nameEN: "Surkh Rod" },
+    { id: "kama", nameFA: "کامه", nameEN: "Kama" }
+  ] },
+  { id: "ghazni", nameFA: "غزنی", namePS: "غزني", nameEN: "Ghazni", icon: "🏰", image: "http://31.97.73.248:8443/images/cities/ghazni.jpg", districts: [
+    { id: "ghazni-center", nameFA: "مرکز غزنی", nameEN: "Ghazni Center" },
+    { id: "qarabagh", nameFA: "قره باغ", nameEN: "Qarabagh" },
+    { id: "jaghori", nameFA: "جاغوری", nameEN: "Jaghori" },
+    { id: "malistan", nameFA: "مالستان", nameEN: "Malistan" }
+  ] },
+  { id: "bamyan", nameFA: "بامیان", namePS: "بامیان", nameEN: "Bamyan", icon: "⛰️", image: "http://31.97.73.248:8443/images/cities/bamyan.jpg" },
+  { id: "farah", nameFA: "فراه", namePS: "فراه", nameEN: "Farah", icon: "🌾" },
+  { id: "kunduz", nameFA: "کندز", namePS: "کندز", nameEN: "Kunduz", icon: "🌿" },
+  { id: "badakhshan", nameFA: "بدخشان", namePS: "بدخشان", nameEN: "Badakhshan", icon: "🗻" },
+  { id: "helmand", nameFA: "هلمند", namePS: "هلمند", nameEN: "Helmand", icon: "🏜️" },
+  { id: "paktia", nameFA: "پکتیا", namePS: "پکتیا", nameEN: "Paktia", icon: "🏔️" },
+  { id: "paktika", nameFA: "پکتیکا", namePS: "پکتیکا", nameEN: "Paktika", icon: "⛰️" },
+  { id: "khost", nameFA: "خوست", namePS: "خوست", nameEN: "Khost", icon: "🌲" },
+  { id: "logar", nameFA: "لوگر", namePS: "لوګر", nameEN: "Logar", icon: "🌾" },
+  { id: "wardak", nameFA: "میدان وردک", namePS: "وردک", nameEN: "Wardak", icon: "⛰️" },
+  { id: "kapisa", nameFA: "کاپیسا", namePS: "کاپیسا", nameEN: "Kapisa", icon: "🏔️" },
+  { id: "parwan", nameFA: "پروان", namePS: "پروان", nameEN: "Parwan", icon: "🏔️" },
+  { id: "panjshir", nameFA: "پنجشیر", namePS: "پنجشير", nameEN: "Panjshir", icon: "🗻" },
+  { id: "baghlan", nameFA: "بغلان", namePS: "بغلان", nameEN: "Baghlan", icon: "🌿" },
+  { id: "takhar", nameFA: "تخار", namePS: "تخار", nameEN: "Takhar", icon: "🏔️" },
+  { id: "samangan", nameFA: "سمنگان", namePS: "سمنګان", nameEN: "Samangan", icon: "🏛️" },
+  { id: "sari-pul", nameFA: "سرپل", namePS: "سرپل", nameEN: "Sar-e Pol", icon: "🌾" },
+  { id: "jawzjan", nameFA: "جوزجان", namePS: "جوزجان", nameEN: "Jawzjan", icon: "🏜️" },
+  { id: "faryab", nameFA: "فاریاب", namePS: "فاریاب", nameEN: "Faryab", icon: "🌾" },
+  { id: "badghis", nameFA: "بادغیس", namePS: "بادغیس", nameEN: "Badghis", icon: "🏜️" },
+  { id: "ghor", nameFA: "غور", namePS: "غور", nameEN: "Ghor", icon: "⛰️" },
+  { id: "daykundi", nameFA: "دایکندی", namePS: "دایکندی", nameEN: "Daykundi", icon: "🏔️" },
+  { id: "uruzgan", nameFA: "ارزگان", namePS: "ارزګان", nameEN: "Uruzgan", icon: "🏜️" },
+  { id: "zabul", nameFA: "زابل", namePS: "زابل", nameEN: "Zabul", icon: "🏜️" },
+  { id: "nimroz", nameFA: "نیمروز", namePS: "نیمروز", nameEN: "Nimroz", icon: "🏜️" },
+  { id: "laghman", nameFA: "لغمان", namePS: "لغمان", nameEN: "Laghman", icon: "🌲" },
+  { id: "kunar", nameFA: "کنر", namePS: "کنړ", nameEN: "Kunar", icon: "🏔️" },
+  { id: "nuristan", nameFA: "نورستان", namePS: "نورستان", nameEN: "Nuristan", icon: "🗻" },
+] as const;

@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پنل سوپر ادمین - Basir Sultani</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Tahoma', Arial, sans-serif;
+            background: #f5f7fa;
+            color: #333;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+        
+        .header p {
+            opacity: 0.9;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+        
+        .tabs {
+            display: flex;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .tab {
+            flex: 1;
+            padding: 15px 20px;
+            background: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .tab.active {
+            background: #f8f9ff;
+            border-bottom-color: #667eea;
+            color: #667eea;
+        }
+        
+        .tab:hover {
+            background: #f8f9ff;
+        }
+        
+        .tab-content {
+            display: none;
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+            font-family: 'Tahoma', Arial, sans-serif;
+            direction: rtl;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            margin-left: 10px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #51cf66 0%, #40c057 100%);
+        }
+        
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .table th,
+        .table td {
+            padding: 12px;
+            text-align: right;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .table th {
+            background: #f8f9ff;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .table tr:hover {
+            background: #f8f9ff;
+        }
+        
+        .badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .badge-super {
+            background: #ff6b6b;
+            color: white;
+        }
+        
+        .badge-basic {
+            background: #51cf66;
+            color: white;
+        }
+        
+        .badge-user {
+            background: #74c0fc;
+            color: white;
+        }
+        
+        .message {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .permissions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .permission-item {
+            background: #f8f9ff;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #e9ecef;
+        }
+        
+        .permission-item input[type="checkbox"] {
+            margin-left: 10px;
+            transform: scale(1.2);
+        }
+        
+        .permission-item label {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+        
+        .permission-item p {
+            font-size: 14px;
+            color: #666;
+            margin: 0;
+        }
+        
+        .log-entry {
+            background: #f8f9ff;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-right: 4px solid #667eea;
+        }
+        
+        .log-entry .log-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        
+        .log-entry .log-action {
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .log-entry .log-time {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .log-entry .log-details {
+            font-size: 14px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🛡️ پنل سوپر ادمین</h1>
+        <p>مرحبا Basir Sultani - مدیریت کامل سیستم</p>
+    </div>
+    
+    <div class="container">
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('admins')">مدیریت ادمین‌ها</button>
+            <button class="tab" onclick="showTab('logs')">لاگ‌های سیستم</button>
+            <button class="tab" onclick="showTab('permissions')">مجوزها</button>
+            <button class="tab" onclick="showTab('settings')">تنظیمات</button>
+        </div>
+        
+        <!-- مدیریت ادمین‌ها -->
+        <!-- داشبورد -->
+        <div id="dashboard" class="tab-content active">
+            <div class="stats-grid" id="statsGrid">
+                <!-- آمار اینجا بارگذاری میشود -->
+            </div>
+            <div class="card">
+                <h3>خوش آمدید به پنل سوپر ادمین</h3>
+                <p>شما به عنوان سوپر ادمین دسترسی کامل به سیستم دارید.</p>
+                <button class="btn" onclick="window.location.href='/'">بازگشت به سایت اصلی</button>
+            </div>
+        </div>
+        
+        <!-- مدیریت آگهیها -->
+        <div id="listings" class="tab-content">
+            <div class="card">
+                <h3>آگهیهای در انتظار تایید</h3>
+                <table class="table" id="pendingListingsTable">
+                    <thead>
+                        <tr>
+                            <th>عنوان</th>
+                            <th>دسته</th>
+                            <th>قیمت</th>
+                            <th>کاربر</th>
+                            <th>تاریخ</th>
+                            <th>عملیات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td colspan="6">هیچ آگهی در انتظار تایید نیست</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- مدیریت کاربران -->
+        <div id="users" class="tab-content">
+            <div class="card">
+                <h3>مدیریت کاربران</h3>
+                <table class="table" id="usersTable">
+                    <thead>
+                        <tr>
+                            <th>نام</th>
+                            <th>شماره تلفن</th>
+                            <th>ایمیل</th>
+                            <th>نقش</th>
+                            <th>تاریخ عضویت</th>
+                            <th>عملیات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- لیست کاربران اینجا بارگذاری میشود -->
+                    </tbody>
+                </table>
+                <button class="btn" onclick="loadUsers()">بارگذاری کاربران</button>
+            </div>
+        </div>
+        
+        <div id="admins" class="tab-content">
+            <div class="card">
+                <h3>ایجاد ادمین جدید</h3>
+                <form id="createAdminForm">
+                    <div class="form-group">
+                        <label>نام:</label>
+                        <input type="text" id="adminName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>شماره تلفن:</label>
+                        <input type="text" id="adminPhone" required>
+                    </div>
+                    <div class="form-group">
+                        <label>ایمیل (اختیاری):</label>
+                        <input type="email" id="adminEmail">
+                    </div>
+                    <div class="form-group">
+                        <label>رمز عبور:</label>
+                        <input type="password" id="adminPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label>مجوزها:</label>
+                        <div class="permissions-grid" id="newAdminPermissions">
+                            <!-- مجوزها اینجا بارگذاری می‌شوند -->
+                        </div>
+                    </div>
+                    <button type="submit" class="btn">ایجاد ادمین</button>
+                </form>
+            </div>
+            
+            <div class="card">
+                <h3>لیست ادمین‌ها</h3>
+                <table class="table" id="adminsTable">
+                    <thead>
+                        <tr>
+                            <th>نام</th>
+                            <th>شماره تلفن</th>
+                            <th>ایمیل</th>
+                            <th>سطح</th>
+                            <th>مجوزها</th>
+                            <th>عملیات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- لیست ادمین‌ها اینجا بارگذاری می‌شود -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- لاگ‌های سیستم -->
+        <div id="logs" class="tab-content">
+            <div class="card">
+                <h3>لاگ‌های اخیر سیستم</h3>
+                <button class="btn" onclick="loadLogs()">بروزرسانی لاگ‌ها</button>
+                <div id="logsContainer">
+                    <!-- لاگ‌ها اینجا بارگذاری می‌شوند -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- مجوزها -->
+        <div id="permissions" class="tab-content">
+            <div class="card">
+                <h3>لیست تمام مجوزها</h3>
+                <div id="allPermissions">
+                    <!-- لیست مجوزها اینجا بارگذاری می‌شود -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- تنظیمات -->
+        <div id="settings" class="tab-content">
+            <div class="card">
+                <h3>تنظیمات سیستم</h3>
+                <a href="/" class="btn btn-success">صفحه عمومی</a>
+                <a href="/admin-panel?user=admin" class="btn">پنل admin</a>
+                <p>این بخش برای تنظیمات کلی سیستم در نظر گرفته شده است.</p>
+                <button class="btn" onclick="exportLogs()">خروجی لاگ‌ها</button>
+                <button class="btn btn-danger" onclick="clearOldLogs()">پاک کردن لاگ‌های قدیمی</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="message"></div>
+
+    <script>
+        const API_BASE = 'http://localhost:3001/api';
+        let currentUser = null;
+        
+        // بارگذاری اطلاعات کاربر
+        document.addEventListener('DOMContentLoaded', function() {
+            const userData = localStorage.getItem('user');
+            if (userData) {
+                currentUser = JSON.parse(userData);
+                if (currentUser.role !== 'admin') {
+                    alert('دسترسی مجاز نیست');
+                    window.location.href = '/';
+                    return;
+                }
+            } else {
+                alert('لطفاً ابتدا وارد شوید');
+                window.location.href = '/admin';
+                return;
+            }
+            
+            loadDashboardStats();
+            loadAdmins();
+            loadPermissions();
+            loadLogs();
+            loadUsers();
+            loadPendingListings();
+        });
+        
+        // تابع نمایش تب‌ها
+        function showTab(tabName) {
+            // مخفی کردن همه تب‌ها
+            const tabs = document.querySelectorAll('.tab');
+            const contents = document.querySelectorAll('.tab-content');
+            
+            tabs.forEach(tab => tab.classList.remove('active'));
+            contents.forEach(content => content.classList.remove('active'));
+            
+            // نمایش تب انتخاب شده
+            event.target.classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+        }
+        
+        // بارگذاری لیست ادمین‌ها
+        async function loadAdmins() {
+            try {
+                const response = await fetch(`${API_BASE}/super-admin/admins`, {
+                    headers: {
+                        'user-id': currentUser.id,
+                        'user-role': currentUser.role
+                    }
+                });
+                
+                if (response.ok) {
+                    const admins = await response.json();
+                    displayAdmins(admins);
+                } else {
+                    showMessage('خطا در بارگذاری لیست ادمین‌ها', 'error');
+                }
+            } catch (error) {
+                console.error('Error loading admins:', error);
+                showMessage('خطا در اتصال به سرور', 'error');
+            }
+        }
+        
+        // نمایش لیست ادمین‌ها
+        function displayAdmins(admins) {
+            const tbody = document.querySelector('#adminsTable tbody');
+            tbody.innerHTML = '';
+            
+            admins.forEach(admin => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${admin.name}</td>
+                    <td>${admin.phone}</td>
+                    <td>${admin.email || '-'}</td>
+                    <td><span class="badge badge-${admin.adminLevel}">${admin.adminLevel === 'super' ? 'سوپر ادمین' : 'ادمین عادی'}</span></td>
+                    <td>${admin.permissions ? admin.permissions.join(', ') : '-'}</td>
+                    <td>
+                        ${admin.adminLevel !== 'super' ? `
+                            <button class="btn btn-success" onclick="editAdmin('${admin.id}')">ویرایش</button>
+                            <button class="btn btn-danger" onclick="removeAdmin('${admin.id}', '${admin.name}')">حذف</button>
+                        ` : '<span style="color: #666;">غیرقابل تغییر</span>'}
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+        
+        // بارگذاری مجوزها
+        async function loadPermissions() {
+            try {
+                const response = await fetch(`${API_BASE}/super-admin/permissions`, {
+                    headers: {
+                        'user-id': currentUser.id,
+                        'user-role': currentUser.role
+                    }
+                });
+                
+                if (response.ok) {
+                    const permissions = await response.json();
+                    displayPermissions(permissions);
+                    displayNewAdminPermissions(permissions);
+                } else {
+                    showMessage('خطا در بارگذاری مجوزها', 'error');
+                }
+            } catch (error) {
+                console.error('Error loading permissions:', error);
+            }
+        }
+        
+        // نمایش مجوزها در تب مجوزها
+        function displayPermissions(permissions) {
+            const container = document.getElementById('allPermissions');
+            container.innerHTML = '';
+            
+            permissions.forEach(permission => {
+                const div = document.createElement('div');
+                div.className = 'permission-item';
+                div.innerHTML = `
+                    <label>${permission.name}</label>
+                    <p>${permission.description}</p>
+                    <small>کلید: ${permission.key}</small>
+                `;
+                container.appendChild(div);
+            });
+        }
+        
+        // نمایش مجوزها برای ادمین جدید
+        function displayNewAdminPermissions(permissions) {
+            const container = document.getElementById('newAdminPermissions');
+            container.innerHTML = '';
+            
+            permissions.forEach(permission => {
+                if (permission.key !== 'manage_admins' && permission.key !== 'view_logs') {
+                    const div = document.createElement('div');
+                    div.className = 'permission-item';
+                    div.innerHTML = `
+                        <input type="checkbox" id="perm_${permission.key}" value="${permission.key}">
+                        <label for="perm_${permission.key}">${permission.name}</label>
+                        <p>${permission.description}</p>
+                    `;
+                    container.appendChild(div);
+                }
+            });
+        }
+        
+        // ایجاد ادمین جدید
+        document.getElementById('createAdminForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('adminName').value;
+            const phone = document.getElementById('adminPhone').value;
+            const email = document.getElementById('adminEmail').value;
+            const password = document.getElementById('adminPassword').value;
+            
+            // جمع‌آوری مجوزهای انتخاب شده
+            const selectedPermissions = [];
+            document.querySelectorAll('#newAdminPermissions input[type="checkbox"]:checked').forEach(checkbox => {
+                selectedPermissions.push(checkbox.value);
+            });
+            
+            try {
+                const response = await fetch(`${API_BASE}/super-admin/admins`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'user-id': currentUser.id,
+                        'user-role': currentUser.role
+                    },
+                    body: JSON.stringify({
+                        name,
+                        phone,
+                        email,
+                        password,
+                        permissions: selectedPermissions
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    showMessage('ادمین جدید با موفقیت ایجاد شد', 'success');
+                    document.getElementById('createAdminForm').reset();
+                    loadAdmins();
+                } else {
+                    showMessage(result.message || 'خطا در ایجاد ادمین', 'error');
+                }
+            } catch (error) {
+                console.error('Error creating admin:', error);
+                showMessage('خطا در اتصال به سرور', 'error');
+            }
+        });
+        
+        // حذف ادمین
+        async function removeAdmin(adminId, adminName) {
+            if (!confirm(`آیا مطمئن هستید که می‌خواهید مجوزهای ادمین "${adminName}" را حذف کنید؟`)) {
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_BASE}/super-admin/admins/${adminId}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'user-id': currentUser.id,
+                        'user-role': currentUser.role
+                    }
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    showMessage(result.message, 'success');
+                    loadAdmins();
+                } else {
+                    showMessage(result.message || 'خطا در حذف ادمین', 'error');
+                }
+            } catch (error) {
+                console.error('Error removing admin:', error);
+                showMessage('خطا در اتصال به سرور', 'error');
+            }
+        }
+        
+        // بارگذاری لاگ‌ها
+        async function loadLogs() {
+            try {
+                const response = await fetch(`${API_BASE}/super-admin/logs?limit=20`, {
+                    headers: {
+                        'user-id': currentUser.id,
+                        'user-role': currentUser.role
+                    }
+                });
+                
+                if (response.ok) {
+                    const logs = await response.json();
+                    displayLogs(logs);
+                } else {
+                    showMessage('خطا در بارگذاری لاگ‌ها', 'error');
+                }
+            } catch (error) {
+                console.error('Error loading logs:', error);
+            }
+        }
+        
+        // نمایش لاگ‌ها
+        function displayLogs(logs) {
+            const container = document.getElementById('logsContainer');
+            container.innerHTML = '';
+            
+            if (logs.length === 0) {
+                container.innerHTML = '<p>هیچ لاگی یافت نشد</p>';
+                return;
+            }
+            
+            logs.forEach(log => {
+                const div = document.createElement('div');
+                div.className = 'log-entry';
+                div.innerHTML = `
+                    <div class="log-header">
+                        <span class="log-action">${log.action}</span>
+                        <span class="log-time">${new Date(log.createdAt).toLocaleString('fa-IR')}</span>
+                    </div>
+                    <div class="log-details">
+                        <strong>ادمین:</strong> ${log.adminName || 'نامشخص'} | 
+                        <strong>نوع هدف:</strong> ${log.targetType} | 
+                        <strong>جزئیات:</strong> ${log.details || '-'}
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+        
+        // نمایش پیام
+        function showMessage(text, type) {
+            const messageDiv = document.getElementById('message');
+            messageDiv.textContent = text;
+            messageDiv.className = `message ${type}`;
+            
+            setTimeout(() => {
+                messageDiv.textContent = '';
+                messageDiv.className = '';
+            }, 5000);
+        }
+        
+        // توابع اضافی
+        function editAdmin(adminId) {
+            alert('قابلیت ویرایش ادمین در نسخه بعدی اضافه خواهد شد');
+        }
+        
+        function exportLogs() {
+            alert('قابلیت خروجی لاگ‌ها در نسخه بعدی اضافه خواهد شد');
+        }
+        
+        function clearOldLogs() {
+            if (confirm('آیا مطمئن هستید که می‌خواهید لاگ‌های قدیمی را پاک کنید؟')) {
+                alert('قابلیت پاک کردن لاگ‌ها در نسخه بعدی اضافه خواهد شد');
+            }
+        }
+        
+        // بارگذاری آمار داشبورد
+        async function loadDashboardStats() {
+            try {
+                const response = await fetch(`${API_BASE}/admin/dashboard-stats`, {
+                    headers: {
+                        'user-id': currentUser.id,
+                        'user-role': currentUser.role
+                    }
+                });
+                
+                if (response.ok) {
+                    const stats = await response.json();
+                    displayDashboardStats(stats);
+                }
+            } catch (error) {
+                console.error('Error loading dashboard stats:', error);
+            }
+        }
+        
+        // نمایش آمار داشبورد
+        function displayDashboardStats(stats) {
+            const statsGrid = document.getElementById('statsGrid');
+            if (!statsGrid) return;
+            
+            statsGrid.innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-number">${stats.totalUsers || 0}</div>
+                    <div class="stat-label">کاربران</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${stats.totalAdmins || 0}</div>
+                    <div class="stat-label">ادمینها</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${stats.totalLogs || 0}</div>
+                    <div class="stat-label">لاگهای سیستم</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${stats.superAdmins || 0}</div>
+                    <div class="stat-label">سوپر ادمین</div>
+                </div>
+            `;
+        }
+        
+        // بارگذاری آگهیهای در انتظار تایید
+        async function loadPendingListings() {
+            try {
+                const response = await fetch(`${API_BASE}/admin/pending-listings`, {
+                    headers: {
+                        'user-id': currentUser.id,
+                        'user-role': currentUser.role
+                    }
+                });
+                
+                if (response.ok) {
+                    const listings = await response.json();
+                    displayPendingListings(listings);
+                }
+            } catch (error) {
+                console.error('Error loading pending listings:', error);
+            }
+        }
+        
+        // نمایش آگهیهای در انتظار
+        function displayPendingListings(listings) {
+            const tbody = document.querySelector('#pendingListingsTable tbody');
+            tbody.innerHTML = '';
+            
+            if (listings.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6">هیچ آگهی در انتظار تایید نیست</td></tr>';
+                return;
+            }
+            
+            listings.forEach(listing => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${listing.title}</td>
+                    <td>${listing.category}</td>
+                    <td>${listing.price} ${listing.currency}</td>
+                    <td>کاربر</td>
+                    <td>${new Date(listing.createdAt).toLocaleDateString('fa-IR')}</td>
+                    <td>
+                        <button class="btn btn-success" onclick="approveListing('${listing.id}')">تایید</button>
+                        <button class="btn btn-danger" onclick="rejectListing('${listing.id}')">رد</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+        
+        // تایید آگهی
+        async function approveListing(listingId) {
+            try {
+                const response = await fetch(`${API_BASE}/admin/approve-listing/${listingId}`, {
+                    method: 'PATCH',
+                    headers: {
+                        'user-id': currentUser.id,
+                        'user-role': currentUser.role
+                    }
+                });
+                
+                if (response.ok) {
+                    showMessage('آگهی با موفقیت تایید شد', 'success');
+                    loadPendingListings();
+                } else {
+                    showMessage('خطا در تایید آگهی', 'error');
+                }
+            } catch (error) {
+                showMessage('خطا در اتصال به سرور', 'error');
+            }
+        }
+        
+        // رد آگهی
+        async function rejectListing(listingId) {
+            if (!confirm('آیا مطمئن هستید که میخواهید این آگهی را رد کنید؟')) {
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_BASE}/admin/reject-listing/${listingId}`, {
+                    method: 'POST',
+                    headers: {
+                        'user-id': currentUser.id,
+                        'user-role': currentUser.role
+                    }
+                });
+                
+                if (response.ok) {
+                    showMessage('آگهی رد شد و کاربر مطلع شد', 'success');
+                    loadPendingListings();
+                } else {
+                    showMessage('خطا در رد آگهی', 'error');
+                }
+            } catch (error) {
+                showMessage('خطا در اتصال به سرور', 'error');
+            }
+        }
+        
+        // بارگذاری کاربران
+        async function loadUsers() {
+            try {
+                const response = await fetch(`${API_BASE}/admin/users`, {
+                    headers: {
+                        'user-id': currentUser.id,
+                        'user-role': currentUser.role
+                    }
+                });
+                
+                if (response.ok) {
+                    const users = await response.json();
+                    displayUsers(users);
+                } else {
+                    console.error('Error loading users');
+                }
+            } catch (error) {
+                console.error('Error loading users:', error);
+            }
+        }
+        
+        // نمایش کاربران
+        function displayUsers(users) {
+            const tbody = document.querySelector('#usersTable tbody');
+            tbody.innerHTML = '';
+            
+            const regularUsers = users.filter(user => user.role !== 'admin');
+            
+            if (regularUsers.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6">هیچ کاربری یافت نشد</td></tr>';
+                return;
+            }
+            
+            regularUsers.forEach(user => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${user.name}</td>
+                    <td>${user.phone}</td>
+                    <td>${user.email || '-'}</td>
+                    <td><span class="badge badge-user">کاربر</span></td>
+                    <td>${new Date(user.createdAt).toLocaleDateString('fa-IR')}</td>
+                    <td>
+                        <button class="btn btn-danger" onclick="banUser('${user.id}', '${user.name}')">Ban</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+        
+        // Ban کردن کاربر
+        function banUser(userId, userName) {
+            if (confirm(`آیا مطمئن هستید که میخواهید کاربر "${userName}" را Ban کنید؟`)) {
+                showMessage('قابلیت Ban کردن کاربر در نسخه بعدی اضافه خواهد شد', 'success');
+            }
+        }
+    </script>
+</body>
+</html>
